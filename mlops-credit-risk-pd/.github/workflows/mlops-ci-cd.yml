@@ -1,0 +1,185 @@
+# =============================================================================
+# Pipeline CI/CD com separação explícita de responsabilidades
+#   DataOps  -> contrato, qualidade e versionamento dos dados
+#   MLOps    -> testes, treino, avaliação, fairness, retreino e quality gates
+#   DevOps   -> build, scan, deploy (staging e produção) e smoke test
+# Segredos/variáveis esperados no repositório (Settings > Secrets and variables):
+#   AWS_ACCOUNT_ID, AWS_ROLE_TO_ASSUME (OIDC), STAGING_URL, PRODUCTION_URL
+# =============================================================================
+name: mlops-ci-cd
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write   # OIDC com a AWS (sem chaves de longa duração)
+
+env:
+  PYTHON_VERSION: "3.13"
+  IMAGE_NAME: creditflow-pd
+  AWS_REGION: us-east-1
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # DataOps: o pipeline para se o contrato de dados ou o hash forem violados.
+  # ---------------------------------------------------------------------------
+  dataops-validacao:
+    name: "DataOps • contrato e qualidade de dados"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Validar contrato de dados e hash de linhagem
+        run: python scripts/validar_dados.py
+      - name: Publicar evidências de qualidade
+        uses: actions/upload-artifact@v4
+        with:
+          name: dataops-evidencias
+          path: artefatos/contrato_dados.json
+
+  # ---------------------------------------------------------------------------
+  # MLOps: reproduz o notebook, valida consistência e roda os testes.
+  # ---------------------------------------------------------------------------
+  mlops-treino-avaliacao:
+    name: "MLOps • treino, avaliação, retreino e testes"
+    runs-on: ubuntu-latest
+    needs: dataops-validacao
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Executar notebook de ponta a ponta
+        run: |
+          jupyter nbconvert --to notebook --execute --inplace \
+            notebook/MLOps_Model_Identity.ipynb \
+            --ExecutePreprocessor.timeout=1200
+      - name: Quality gate automatizado
+        run: python scripts/verificar_quality_gate.py
+      - name: Retreino de reprodutibilidade (gate de não regressão)
+        run: python scripts/retreinar_modelo.py --gatilho periodico --justificativa "Verificação de reprodutibilidade no CI"
+      - name: Testes (unidade, contrato da API, retreino e consistência dos artefatos)
+        run: python -m unittest discover -s tests -v
+      - name: Exportar métricas de modelo e dados (formato Prometheus)
+        run: python scripts/exportar_metricas_modelo.py
+      - name: Publicar artefatos do modelo
+        uses: actions/upload-artifact@v4
+        with:
+          name: mlops-artefatos
+          path: |
+            artefatos/
+            figuras/
+      - name: Publicar relatório
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentacao
+          path: |
+            DOCUMENTACAO.md
+            Relatorio_MLOps_Model_Identity.pdf
+
+  # ---------------------------------------------------------------------------
+  # DevOps: build imutável + scan de vulnerabilidades.
+  # ---------------------------------------------------------------------------
+  devops-build-scan:
+    name: "DevOps • build e segurança da imagem"
+    runs-on: ubuntu-latest
+    needs: mlops-treino-avaliacao
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: mlops-artefatos
+          path: .
+      - name: Build da imagem
+        run: docker build -f infra/Dockerfile -t $IMAGE_NAME:${{ github.sha }} .
+      - name: Scan de vulnerabilidades (Trivy)
+        uses: aquasecurity/trivy-action@0.24.0
+        with:
+          image-ref: ${{ env.IMAGE_NAME }}:${{ github.sha }}
+          format: table
+          exit-code: "1"
+          severity: CRITICAL,HIGH
+      - name: Salvar imagem para os próximos estágios
+        run: docker save $IMAGE_NAME:${{ github.sha }} -o /tmp/image.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: imagem-api
+          path: /tmp/image.tar
+
+  # ---------------------------------------------------------------------------
+  # DevOps: deploy em staging + smoke test (mesmo artefato que irá para produção).
+  # ---------------------------------------------------------------------------
+  deploy-staging:
+    name: "DevOps • deploy staging"
+    runs-on: ubuntu-latest
+    needs: devops-build-scan
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: imagem-api
+          path: /tmp
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Publicar imagem no ECR (tag imutável = SHA do commit)
+        run: |
+          REGISTRY=${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.${AWS_REGION}.amazonaws.com
+          aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $REGISTRY
+          docker load -i /tmp/image.tar
+          docker tag $IMAGE_NAME:${{ github.sha }} $REGISTRY/$IMAGE_NAME:${{ github.sha }}
+          docker push $REGISTRY/$IMAGE_NAME:${{ github.sha }}
+      - name: Aplicar manifestos (kustomize injeta a imagem imutável)
+        run: |
+          REGISTRY=${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.${AWS_REGION}.amazonaws.com
+          aws eks update-kubeconfig --name creditflow-staging --region $AWS_REGION
+          (cd infra/k8s && kustomize edit set image $IMAGE_NAME=$REGISTRY/$IMAGE_NAME:${{ github.sha }})
+          kubectl apply -k infra/k8s
+          kubectl -n creditflow rollout status deployment/creditflow-pd-api --timeout=180s
+      - name: Smoke test (saúde, identidade e hash do artefato servido)
+        run: |
+          curl --fail --retry 5 --retry-delay 5 ${{ vars.STAGING_URL }}/health
+          curl --fail ${{ vars.STAGING_URL }}/model-info
+
+  # ---------------------------------------------------------------------------
+  # Promoção para produção: aprovação humana via "environment protection rules"
+  # (revisores obrigatórios = Comitê de Risco/DPO). Reusa a MESMA imagem do staging.
+  # ---------------------------------------------------------------------------
+  promocao-producao:
+    name: "MLOps/DevOps • promoção com aprovação humana"
+    runs-on: ubuntu-latest
+    needs: deploy-staging
+    environment: production
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Promover a mesma tag imutável (sem rebuild)
+        run: |
+          REGISTRY=${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.${AWS_REGION}.amazonaws.com
+          aws eks update-kubeconfig --name creditflow-prod --region $AWS_REGION
+          (cd infra/k8s && kustomize edit set image $IMAGE_NAME=$REGISTRY/$IMAGE_NAME:${{ github.sha }})
+          kubectl apply -k infra/k8s
+          kubectl -n creditflow rollout status deployment/creditflow-pd-api --timeout=300s
+      - name: Smoke test em produção; rollback automático se falhar
+        run: |
+          if ! curl --fail --retry 5 --retry-delay 5 ${{ vars.PRODUCTION_URL }}/health; then
+            kubectl -n creditflow rollout undo deployment/creditflow-pd-api
+            exit 1
+          fi

@@ -1,0 +1,190 @@
+{
+  "modelo": "creditflow-pd",
+  "execucao_id": "retreino-20261203T003735Z-a8feeb",
+  "gatilho": "periodico",
+  "justificativa": "Revisão periódica de reprodutibilidade (V4)",
+  "data_retreino_utc": "2026-12-03T00:37:37.728563+00:00",
+  "versao_producao": "1.0.0",
+  "versao_candidato": null,
+  "hash_producao": "18591b4cf4088c7a759484d66187a9e77f792780bced9cecc2e95ce732decaf5",
+  "hash_candidato": "18591b4cf4088c7a759484d66187a9e77f792780bced9cecc2e95ce732decaf5",
+  "reproduz_producao": true,
+  "hiperparametros": {
+    "max_iter": 350,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "threshold_operacional": 0.275259136587237,
+  "resultado": "REPRODUZIDO_SEM_MUDANCA",
+  "gate": {
+    "resultado": "APROVADO",
+    "criterios": [
+      {
+        "criterio": "roc_auc",
+        "valor": 0.7826696929534123,
+        "operador": ">=",
+        "limite": 0.75,
+        "status": "PASS"
+      },
+      {
+        "criterio": "pr_auc",
+        "valor": 0.5536307343837225,
+        "operador": ">=",
+        "limite": 0.5,
+        "status": "PASS"
+      },
+      {
+        "criterio": "recall",
+        "valor": 0.5708898944193062,
+        "operador": ">=",
+        "limite": 0.5,
+        "status": "PASS"
+      },
+      {
+        "criterio": "brier",
+        "valor": 0.13501739047156533,
+        "operador": "<=",
+        "limite": 0.18,
+        "status": "PASS"
+      },
+      {
+        "criterio": "queda_de_auc_vs_producao",
+        "valor": 0.0,
+        "operador": "<=",
+        "limite": 0.005,
+        "status": "PASS"
+      },
+      {
+        "criterio": "alta_de_brier_vs_producao",
+        "valor": 0.0,
+        "operador": "<=",
+        "limite": 0.002,
+        "status": "PASS"
+      },
+      {
+        "criterio": "desvio_taxa_selecao_vs_capacidade",
+        "valor": 0.0031286500917737103,
+        "operador": "<=",
+        "limite": 0.02,
+        "status": "PASS"
+      },
+      {
+        "criterio": "fairness_di_sexo",
+        "valor": 0.8098906736412661,
+        "operador": ">=",
+        "limite": 0.65,
+        "status": "PASS"
+      },
+      {
+        "criterio": "fairness_eo_sexo",
+        "valor": 0.0016403286178678922,
+        "operador": "<=",
+        "limite": 0.2,
+        "status": "PASS"
+      },
+      {
+        "criterio": "fairness_di_faixa_idade",
+        "valor": 0.7956484467485815,
+        "operador": ">=",
+        "limite": 0.65,
+        "status": "PASS"
+      },
+      {
+        "criterio": "fairness_eo_faixa_idade",
+        "valor": 0.15455918703652838,
+        "operador": "<=",
+        "limite": 0.2,
+        "status": "PASS"
+      },
+      {
+        "criterio": "fairness_di_escolaridade",
+        "valor": 0.7226973684210527,
+        "operador": ">=",
+        "limite": 0.65,
+        "status": "PASS"
+      },
+      {
+        "criterio": "fairness_eo_escolaridade",
+        "valor": 0.06028597785977863,
+        "operador": "<=",
+        "limite": 0.2,
+        "status": "PASS"
+      },
+      {
+        "criterio": "fairness_di_estado_civil",
+        "valor": 0.9919480647931268,
+        "operador": ">=",
+        "limite": 0.65,
+        "status": "PASS"
+      },
+      {
+        "criterio": "fairness_eo_estado_civil",
+        "valor": 0.015189247672878547,
+        "operador": "<=",
+        "limite": 0.2,
+        "status": "PASS"
+      },
+      {
+        "criterio": "queda_de_di_minimo_vs_producao",
+        "valor": 0.0,
+        "operador": "<=",
+        "limite": 0.02,
+        "status": "PASS"
+      }
+    ]
+  },
+  "metricas_teste": {
+    "roc_auc": 0.7826696929534123,
+    "pr_auc": 0.5536307343837225,
+    "brier": 0.13501739047156533,
+    "log_loss": 0.4298452526635296,
+    "recall": 0.5708898944193062,
+    "precision": 0.4990112063282795,
+    "f1": 0.53253605346465,
+    "acuracia": 0.7782412814950775,
+    "threshold": 0.275259136587237,
+    "taxa_selecao": 0.2531286500917737,
+    "custo_medio_cliente": 113.96629400967795
+  },
+  "metricas_producao": {
+    "roc_auc": 0.7826696929534123,
+    "pr_auc": 0.5536307343837225,
+    "brier": 0.13501739047156533,
+    "recall": 0.5708898944193062,
+    "taxa_selecao": 0.2531286500917737
+  },
+  "fairness_candidato": {
+    "sexo": {
+      "di": 0.8098906736412661,
+      "eo": 0.0016403286178678922,
+      "status": "OK",
+      "n_grupos_elegiveis": 2
+    },
+    "faixa_idade": {
+      "di": 0.7956484467485815,
+      "eo": 0.15455918703652838,
+      "status": "ATENCAO",
+      "n_grupos_elegiveis": 4
+    },
+    "escolaridade": {
+      "di": 0.7226973684210527,
+      "eo": 0.06028597785977863,
+      "status": "ATENCAO",
+      "n_grupos_elegiveis": 3
+    },
+    "estado_civil": {
+      "di": 0.9919480647931268,
+      "eo": 0.015189247672878547,
+      "status": "OK",
+      "n_grupos_elegiveis": 2
+    },
+    "geral": {
+      "min_di": 0.7226973684210527,
+      "max_eo": 0.15455918703652838
+    }
+  },
+  "promocao": "Nunca automática: exige staging, smoke test, Comitê de Risco e DPO (simulados neste trabalho)."
+}

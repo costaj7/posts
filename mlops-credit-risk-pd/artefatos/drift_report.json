@@ -1,0 +1,257 @@
+{
+  "referencia": {
+    "lote": "treino",
+    "n": 17979,
+    "hash_base": "6660668a3bef6693800e4aff2f644ceda679347f7b8330b53fc35384cb3f7ed2"
+  },
+  "features_monitoradas": [
+    "limite_credito",
+    "atraso_0",
+    "atraso_2",
+    "atraso_3",
+    "atraso_4",
+    "atraso_5",
+    "atraso_6",
+    "fatura_1",
+    "fatura_2",
+    "fatura_3",
+    "fatura_4",
+    "fatura_5",
+    "fatura_6",
+    "pagamento_1",
+    "pagamento_2",
+    "pagamento_3",
+    "pagamento_4",
+    "pagamento_5",
+    "pagamento_6",
+    "idade"
+  ],
+  "lote_estavel": {
+    "descricao": "teste sem alteração",
+    "n": 5993,
+    "max_psi": 0.003859092887072023,
+    "status": "ESTAVEL",
+    "detalhe": [
+      {
+        "feature": "idade",
+        "psi": 0.003859092887072023,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "fatura_5",
+        "psi": 0.0038538065952661025,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "fatura_6",
+        "psi": 0.002298396504200357,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "fatura_2",
+        "psi": 0.0022934904481511785,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "fatura_1",
+        "psi": 0.0018372346301089308,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "limite_credito",
+        "psi": 0.001564356380483744,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "atraso_0",
+        "psi": 0.0015165361598947673,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "pagamento_4",
+        "psi": 0.0014909235492547477,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "pagamento_2",
+        "psi": 0.0012850440407333337,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "pagamento_3",
+        "psi": 0.0011449062712295286,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "fatura_4",
+        "psi": 0.0010062187093413295,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "pagamento_6",
+        "psi": 0.0010035436992647518,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "fatura_3",
+        "psi": 0.0008690845806521623,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "atraso_4",
+        "psi": 0.0008236241929675309,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "atraso_3",
+        "psi": 0.0007061542463525626,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "pagamento_1",
+        "psi": 0.0005724567140682744,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "pagamento_5",
+        "psi": 0.0005520496898461407,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "atraso_5",
+        "psi": 0.0003736085817939602,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "atraso_2",
+        "psi": 0.0002765455755742084,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "atraso_6",
+        "psi": 0.0001736122108313468,
+        "status": "ESTAVEL"
+      }
+    ]
+  },
+  "lote_drift": {
+    "descricao": "simulação de choque econômico",
+    "n": 5993,
+    "max_psi": 2.58853103085447,
+    "features_criticas": [
+      "idade",
+      "limite_credito"
+    ],
+    "status": "CRITICO",
+    "detalhe": [
+      {
+        "feature": "idade",
+        "psi": 2.58853103085447,
+        "status": "CRITICO"
+      },
+      {
+        "feature": "limite_credito",
+        "psi": 0.5259829924327282,
+        "status": "CRITICO"
+      },
+      {
+        "feature": "atraso_0",
+        "psi": 0.09042230272956743,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "fatura_1",
+        "psi": 0.051939405528014106,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "fatura_5",
+        "psi": 0.0038538065952661025,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "fatura_6",
+        "psi": 0.002298396504200357,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "fatura_2",
+        "psi": 0.0022934904481511785,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "pagamento_4",
+        "psi": 0.0014909235492547477,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "pagamento_2",
+        "psi": 0.0012850440407333337,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "pagamento_3",
+        "psi": 0.0011449062712295286,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "fatura_4",
+        "psi": 0.0010062187093413295,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "pagamento_6",
+        "psi": 0.0010035436992647518,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "fatura_3",
+        "psi": 0.0008690845806521623,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "atraso_4",
+        "psi": 0.0008236241929675309,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "atraso_3",
+        "psi": 0.0007061542463525626,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "pagamento_1",
+        "psi": 0.0005724567140682744,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "pagamento_5",
+        "psi": 0.0005520496898461407,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "atraso_5",
+        "psi": 0.0003736085817939602,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "atraso_2",
+        "psi": 0.0002765455755742084,
+        "status": "ESTAVEL"
+      },
+      {
+        "feature": "atraso_6",
+        "psi": 0.0001736122108313468,
+        "status": "ESTAVEL"
+      }
+    ]
+  },
+  "simulacao": {
+    "limite_credito": "x0,70",
+    "idade": "+7 anos",
+    "atraso_0": "+1 em 25% dos clientes",
+    "fatura_1": "x1,25",
+    "aviso": "Cenário didático; não representa uma previsão real."
+  },
+  "gerado_em_utc": "2026-12-03T00:37:29.532430+00:00"
+}

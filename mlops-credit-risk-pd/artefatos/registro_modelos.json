@@ -1,0 +1,197 @@
+{
+  "registry_type": "file-based (espelho didático do MLflow Model Registry)",
+  "updated_at_utc": "2026-12-03T00:37:37.730370+00:00",
+  "models": {
+    "creditflow-pd": {
+      "latest": "1.0.0",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "stage": "archived",
+          "run_id": "run-20261202213718-764716",
+          "criado_em_utc": "2026-12-03T00:37:30.529345+00:00",
+          "artefato": "artefatos/modelo_baseline.joblib",
+          "hash_sha256": "4b8ab69cf955c79c74d25bb64eb8ec75ed76e796a60209b758d3a6bb93c346da",
+          "metricas_teste": {
+            "roc_auc": 0.7571379840030819,
+            "pr_auc": 0.5242577649548809,
+            "ks": 0.4149787620212002,
+            "brier": 0.14041813118896038,
+            "log_loss": 0.4452308854774411,
+            "acuracia": 0.7757383614216586,
+            "precision": 0.49404761904761907,
+            "recall": 0.5633484162895928,
+            "f1": 0.5264270613107822,
+            "threshold": 0.275259136587237,
+            "tn": 3902,
+            "fp": 765,
+            "fn": 579,
+            "tp": 747,
+            "taxa_selecao": 0.25229434340063406
+          },
+          "observacao": "Baseline logístico mantido para comparação."
+        },
+        {
+          "version": "1.0.0",
+          "stage": "producao_restrita",
+          "run_id": "run-20261202213722-6d73a4",
+          "criado_em_utc": "2026-12-03T00:37:30.529345+00:00",
+          "artefato": "artefatos/modelo_pd.joblib",
+          "hash_sha256": "18591b4cf4088c7a759484d66187a9e77f792780bced9cecc2e95ce732decaf5",
+          "metricas_teste": {
+            "roc_auc": 0.7826696929534123,
+            "pr_auc": 0.5536307343837225,
+            "ks": 0.4321792140897499,
+            "brier": 0.13501739047156533,
+            "log_loss": 0.4298452526635296,
+            "acuracia": 0.7782412814950775,
+            "precision": 0.4990112063282795,
+            "recall": 0.5708898944193062,
+            "f1": 0.53253605346465,
+            "threshold": 0.275259136587237,
+            "tn": 3907,
+            "fp": 760,
+            "fn": 569,
+            "tp": 757,
+            "taxa_selecao": 0.2531286500917737
+          },
+          "fairness": {
+            "sexo": {
+              "di": 0.8098906736412661,
+              "eo": 0.0016403286178678922,
+              "status": "OK",
+              "n_grupos_elegiveis": 2
+            },
+            "faixa_idade": {
+              "di": 0.7956484467485815,
+              "eo": 0.15455918703652838,
+              "status": "ATENCAO",
+              "n_grupos_elegiveis": 4
+            },
+            "escolaridade": {
+              "di": 0.7226973684210527,
+              "eo": 0.06028597785977863,
+              "status": "ATENCAO",
+              "n_grupos_elegiveis": 3
+            },
+            "estado_civil": {
+              "di": 0.9919480647931268,
+              "eo": 0.015189247672878547,
+              "status": "OK",
+              "n_grupos_elegiveis": 2
+            },
+            "geral": {
+              "min_di": 0.7226973684210527,
+              "max_eo": 0.15455918703652838,
+              "status": "ATENCAO"
+            }
+          },
+          "threshold": 0.275259136587237,
+          "gates": [
+            {
+              "gate": "ROC AUC (teste)",
+              "valor": 0.7826696929534123,
+              "limite": 0.75,
+              "operador": ">=",
+              "status": "PASS"
+            },
+            {
+              "gate": "PR AUC (teste)",
+              "valor": 0.5536307343837225,
+              "limite": 0.5,
+              "operador": ">=",
+              "status": "PASS"
+            },
+            {
+              "gate": "Recall (teste)",
+              "valor": 0.5708898944193062,
+              "limite": 0.5,
+              "operador": ">=",
+              "status": "PASS"
+            },
+            {
+              "gate": "Brier (teste)",
+              "valor": 0.13501739047156533,
+              "limite": 0.18,
+              "operador": "<=",
+              "status": "PASS"
+            },
+            {
+              "gate": "DI mínimo (fairness)",
+              "valor": 0.7226973684210527,
+              "limite": 0.65,
+              "operador": ">=",
+              "status": "PASS"
+            },
+            {
+              "gate": "EO máximo (fairness)",
+              "valor": 0.15455918703652838,
+              "limite": 0.2,
+              "operador": "<=",
+              "status": "PASS"
+            },
+            {
+              "gate": "PSI máximo (estável)",
+              "valor": 0.003859092887072023,
+              "limite": 0.1,
+              "operador": "<=",
+              "status": "PASS"
+            },
+            {
+              "gate": "Latência p95 (ms)",
+              "valor": 6.279537300076754,
+              "limite": 200.0,
+              "operador": "<=",
+              "status": "PASS"
+            },
+            {
+              "gate": "Artefato com hash",
+              "valor": 1.0,
+              "limite": 1.0,
+              "operador": ">=",
+              "status": "PASS"
+            },
+            {
+              "gate": "Documentação presente",
+              "valor": 1.0,
+              "limite": 1.0,
+              "operador": ">=",
+              "status": "PASS"
+            }
+          ],
+          "aprovacoes": [
+            {
+              "papel": "MLOps/Plataforma",
+              "status": "aprovado",
+              "data": "2026-12-03T00:37:30.529345+00:00",
+              "observacao": "Quality gate técnico executado e artefato versionado."
+            },
+            {
+              "papel": "Comitê de Risco de Crédito",
+              "status": "aprovado_com_restricoes",
+              "data": "2026-12-03T00:37:30.529345+00:00",
+              "observacao": "SIMULAÇÃO ACADÊMICA. Uso restrito a priorização com revisão humana; sem negativa automática."
+            },
+            {
+              "papel": "DPO/Privacidade",
+              "status": "aprovado_com_condicoes",
+              "data": "2026-12-03T00:37:30.529345+00:00",
+              "observacao": "SIMULAÇÃO ACADÊMICA. Exige DPIA, base legal documentada e canal de contestação."
+            }
+          ]
+        }
+      ],
+      "retreinos": [
+        {
+          "execucao_id": "retreino-20261203T003735Z-a8feeb",
+          "data_utc": "2026-12-03T00:37:37.728563+00:00",
+          "gatilho": "periodico",
+          "resultado": "REPRODUZIDO_SEM_MUDANCA",
+          "hash_candidato": "18591b4cf4088c7a759484d66187a9e77f792780bced9cecc2e95ce732decaf5",
+          "igual_a_producao": true,
+          "artefato": null
+        }
+      ]
+    }
+  }
+}

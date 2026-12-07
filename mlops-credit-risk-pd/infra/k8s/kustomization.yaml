@@ -1,0 +1,16 @@
+# Aplicação: kubectl apply -k infra/k8s
+# O pipeline injeta a imagem imutável (tag = SHA do commit) com:
+#   cd infra/k8s && kustomize edit set image creditflow-pd=<registry>/creditflow-pd:<sha>
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: creditflow
+resources:
+  - configmap.yaml
+  - serviceaccount.yaml
+  - deployment.yaml
+  - service.yaml
+  - hpa.yaml
+  - networkpolicy.yaml
+images:
+  - name: creditflow-pd
+    newTag: "1.0.0"

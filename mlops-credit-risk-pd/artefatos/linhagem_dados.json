@@ -1,0 +1,34 @@
+{
+  "dataset_id": "uci-credit-default",
+  "versao": "1.0.0",
+  "hash_base": "6660668a3bef6693800e4aff2f644ceda679347f7b8330b53fc35384cb3f7ed2",
+  "seed": 42,
+  "split": {
+    "treino": {
+      "arquivo": "bases/splits/treino.csv",
+      "linhas": 17979,
+      "taxa_inadimplencia": 0.221258,
+      "hash_sha256": "e018f10f80b5faace68fe89a038cbaa8ad9263f854d1fe521c6471977e9df177"
+    },
+    "validacao": {
+      "arquivo": "bases/splits/validacao.csv",
+      "linhas": 5993,
+      "taxa_inadimplencia": 0.221258,
+      "hash_sha256": "7bb5671efade1dda89e339c52ef417c8debfc49c6d8a4d9b237d2d6e319d5d33"
+    },
+    "teste": {
+      "arquivo": "bases/splits/teste.csv",
+      "linhas": 5993,
+      "taxa_inadimplencia": 0.221258,
+      "hash_sha256": "b085ecaff3ff3d7c92cacd42872b22888c534b77008cea4d1aac55486df0a716"
+    }
+  },
+  "transformacoes": [
+    "remoção de ID",
+    "deduplicação exata",
+    "padronização de categorias",
+    "split estratificado 60/20/20"
+  ],
+  "limitacao": "Split aleatório por ausência de data individual; produção deve usar validação temporal.",
+  "gerado_em_utc": "2026-12-03T00:37:17.564455+00:00"
+}

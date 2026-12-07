@@ -1,0 +1,18 @@
+# HELP model_roc_auc ROC AUC no holdout / janela de monitoramento.
+# TYPE model_roc_auc gauge
+model_roc_auc 0.782670
+# HELP model_drift_psi PSI máximo entre as features monitoradas.
+# TYPE model_drift_psi gauge
+model_drift_psi 0.003859
+# HELP model_fairness_disparate_impact Menor DI entre os atributos auditados.
+# TYPE model_fairness_disparate_impact gauge
+model_fairness_disparate_impact 0.722697
+# HELP model_fairness_equal_opportunity Maior diferença de TPR entre grupos.
+# TYPE model_fairness_equal_opportunity gauge
+model_fairness_equal_opportunity 0.154559
+# HELP model_selection_rate Taxa de seleção para revisão humana.
+# TYPE model_selection_rate gauge
+model_selection_rate 0.253129
+# HELP data_freshness_hours Horas desde o último processamento da base.
+# TYPE data_freshness_hours gauge
+data_freshness_hours 0.112340

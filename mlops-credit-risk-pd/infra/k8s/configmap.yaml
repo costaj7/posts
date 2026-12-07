@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: creditflow-pd-config
+  namespace: creditflow
+data:
+  MODEL_PATH: "/app/artefatos/modelo_pd.joblib"
+  IDENTITY_PATH: "/app/artefatos/model_identity.json"
+  LOG_LEVEL: "INFO"
+  # Em produção, credenciais e endpoints sensíveis vêm de Secret/External Secrets,
+  # nunca deste ConfigMap.

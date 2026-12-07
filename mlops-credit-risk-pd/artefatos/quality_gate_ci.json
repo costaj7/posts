@@ -1,0 +1,63 @@
+{
+  "modelo": "creditflow-pd",
+  "versao": "1.0.0",
+  "data_gate_utc": "2026-12-03T00:37:35.220233+00:00",
+  "resultado": "APROVADO",
+  "criterios": [
+    {
+      "criterio": "roc_auc",
+      "status": "PASS",
+      "detalhe": "0.7827 >= 0.75"
+    },
+    {
+      "criterio": "pr_auc",
+      "status": "PASS",
+      "detalhe": "0.5536 >= 0.5"
+    },
+    {
+      "criterio": "recall",
+      "status": "PASS",
+      "detalhe": "0.5709 >= 0.5"
+    },
+    {
+      "criterio": "brier",
+      "status": "PASS",
+      "detalhe": "0.1350 <= 0.18"
+    },
+    {
+      "criterio": "fairness_di_min",
+      "status": "PASS",
+      "detalhe": "0.7227 >= 0.65"
+    },
+    {
+      "criterio": "fairness_eo_max",
+      "status": "PASS",
+      "detalhe": "0.1546 <= 0.2"
+    },
+    {
+      "criterio": "psi_max_estavel",
+      "status": "PASS",
+      "detalhe": "0.0039 <= 0.1"
+    },
+    {
+      "criterio": "latencia_p95_ms",
+      "status": "PASS",
+      "detalhe": "6.2795 <= 200.0"
+    },
+    {
+      "criterio": "artefato_hash",
+      "status": "PASS",
+      "detalhe": "18591b4cf4088c7a..."
+    },
+    {
+      "criterio": "documentacao",
+      "status": "PASS",
+      "detalhe": "model_card.md, datasheet.md, DOCUMENTACAO.md"
+    }
+  ],
+  "alertas_nao_bloqueantes": [
+    "faixa_idade: DI 0.796 < 0,80 (regra dos 4/5)",
+    "faixa_idade: EO 0.155 > 0,10",
+    "escolaridade: DI 0.723 < 0,80 (regra dos 4/5)"
+  ]
+}

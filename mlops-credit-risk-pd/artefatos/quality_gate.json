@@ -1,0 +1,104 @@
+{
+  "modelo": "creditflow-pd",
+  "versao": "1.0.0",
+  "data_gate_utc": "2026-12-03T00:37:30.529345+00:00",
+  "resultado": "APROVADO",
+  "stage": "producao_restrita",
+  "gates": [
+    {
+      "gate": "ROC AUC (teste)",
+      "valor": 0.7826696929534123,
+      "limite": 0.75,
+      "operador": ">=",
+      "status": "PASS"
+    },
+    {
+      "gate": "PR AUC (teste)",
+      "valor": 0.5536307343837225,
+      "limite": 0.5,
+      "operador": ">=",
+      "status": "PASS"
+    },
+    {
+      "gate": "Recall (teste)",
+      "valor": 0.5708898944193062,
+      "limite": 0.5,
+      "operador": ">=",
+      "status": "PASS"
+    },
+    {
+      "gate": "Brier (teste)",
+      "valor": 0.13501739047156533,
+      "limite": 0.18,
+      "operador": "<=",
+      "status": "PASS"
+    },
+    {
+      "gate": "DI mínimo (fairness)",
+      "valor": 0.7226973684210527,
+      "limite": 0.65,
+      "operador": ">=",
+      "status": "PASS"
+    },
+    {
+      "gate": "EO máximo (fairness)",
+      "valor": 0.15455918703652838,
+      "limite": 0.2,
+      "operador": "<=",
+      "status": "PASS"
+    },
+    {
+      "gate": "PSI máximo (estável)",
+      "valor": 0.003859092887072023,
+      "limite": 0.1,
+      "operador": "<=",
+      "status": "PASS"
+    },
+    {
+      "gate": "Latência p95 (ms)",
+      "valor": 6.279537300076754,
+      "limite": 200.0,
+      "operador": "<=",
+      "status": "PASS"
+    },
+    {
+      "gate": "Artefato com hash",
+      "valor": 1.0,
+      "limite": 1.0,
+      "operador": ">=",
+      "status": "PASS"
+    },
+    {
+      "gate": "Documentação presente",
+      "valor": 1.0,
+      "limite": 1.0,
+      "operador": ">=",
+      "status": "PASS"
+    }
+  ],
+  "alertas_nao_bloqueantes": [
+    "faixa_idade: DI 0.796 abaixo da regra dos 4/5 (0,80) — uso restrito, mitigação no roadmap",
+    "faixa_idade: EO 0.155 acima do nível de alerta (0,10)",
+    "escolaridade: DI 0.723 abaixo da regra dos 4/5 (0,80) — uso restrito, mitigação no roadmap"
+  ],
+  "governanca": [
+    {
+      "papel": "MLOps/Plataforma",
+      "status": "aprovado",
+      "data": "2026-12-03T00:37:30.529345+00:00",
+      "observacao": "Quality gate técnico executado e artefato versionado."
+    },
+    {
+      "papel": "Comitê de Risco de Crédito",
+      "status": "aprovado_com_restricoes",
+      "data": "2026-12-03T00:37:30.529345+00:00",
+      "observacao": "SIMULAÇÃO ACADÊMICA. Uso restrito a priorização com revisão humana; sem negativa automática."
+    },
+    {
+      "papel": "DPO/Privacidade",
+      "status": "aprovado_com_condicoes",
+      "data": "2026-12-03T00:37:30.529345+00:00",
+      "observacao": "SIMULAÇÃO ACADÊMICA. Exige DPIA, base legal documentada e canal de contestação."
+    }
+  ]
+}

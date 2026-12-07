@@ -1,0 +1,63 @@
+# =============================================================================
+# Arquivos transitórios e de ambiente — não fazem parte da entrega
+# =============================================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Ferramentas
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs e temporários
+*.log
+*.tmp
+*.bak
+~$*
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =============================================================================
+# Observação: bases/, artefatos/ e figuras/ são mantidos versionados nesta
+# entrega acadêmica porque são a evidência do experimento. Em um repositório de
+# produção, os binários grandes iriam para um registry/DVC e apenas os
+# manifestos e hashes ficariam no Git.
+# =============================================================================

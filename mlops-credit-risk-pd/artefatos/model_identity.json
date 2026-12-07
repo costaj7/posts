@@ -1,0 +1,536 @@
+{
+  "identificacao": {
+    "model_id": "creditflow-pd",
+    "nome": "CrediFlow PD 30 dias",
+    "versao": "1.0.0",
+    "criado_em_utc": "2026-12-03T00:37:29.428182+00:00",
+    "tarefa": "classificacao_binaria",
+    "alvo": "inadimplente (1 = inadimplência em 30 dias)",
+    "framework": "scikit-learn 1.7.2",
+    "formato_artefato": "pipeline completo em joblib",
+    "stage": "producao_restrita",
+    "run_id": "run-20261202213722-6d73a4"
+  },
+  "modelo": {
+    "algoritmo": "HistGradientBoostingClassifier (scikit-learn)",
+    "versao": "1.0.0",
+    "objetivo_de_negocio": "Ordenar o risco de inadimplência em 30 dias para priorizar 25% da carteira em revisão humana de limite, reduzindo perdas sem negativa automática.",
+    "pipeline": [
+      "FunctionTransformer(app.features.criar_features): features derivadas e remoção de atributos protegidos",
+      "ColumnTransformer + SimpleImputer(mediana): 25 features numéricas",
+      "HistGradientBoostingClassifier: classificador final (sem calibrador explícito)"
+    ],
+    "hiperparametros": {
+      "class_weight": null,
+      "early_stopping": false,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.05,
+      "loss": "log_loss",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_iter": 350,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "random_state": 42
+    },
+    "treino": "treino + validação (23.972 linhas); teste (5.993) intocado até a avaliação final",
+    "baseline": {
+      "algoritmo": "LogisticRegression",
+      "versao": "0.1.0",
+      "hiperparametros": {
+        "max_iter": 3000,
+        "random_state": 42,
+        "padronizacao": "StandardScaler"
+      }
+    },
+    "calibracao": {
+      "metodo": "ECE em 10 decis de score (holdout); sem calibrador explícito no pipeline",
+      "ece": 0.01195030380517935,
+      "ece_maximo_por_decil": 0.023408616232251107,
+      "ece_baseline": 0.011152503828962948,
+      "inclinacao_calibracao": 0.9161293768223759,
+      "intercepto_calibracao": -0.0608892945347012,
+      "brier": 0.13501739047156533,
+      "limite_ece": 0.02,
+      "status": "BEM_CALIBRADO"
+    }
+  },
+  "propriedade": {
+    "business_owner": "Diretoria de Crédito — CrediFlow Pay",
+    "technical_owner": "Squad de Decision Science",
+    "data_owner": "Engenharia de Dados — Plataforma de Crédito",
+    "privacidade": "DPO — Encarregado de Proteção de Dados",
+    "contato": "decision-science@creditflow.example"
+  },
+  "uso": {
+    "previsto": [
+      "Priorizar clientes para revisão humana de limite.",
+      "Apoiar a decisão de crédito com probabilidade de inadimplência (calibração verificada por ECE no holdout).",
+      "Monitorar risco de carteira em ciclos mensais."
+    ],
+    "proibido": [
+      "Negativa automática de crédito sem revisão humana.",
+      "Definição de preço, taxa ou limite final sem validação do comitê.",
+      "Uso fora do público e do produto para os quais foi validado.",
+      "Decisões sobre pessoas sem direito a contestação e explicação."
+    ],
+    "publico_afetado": "Clientes pessoa física com cartão de crédito.",
+    "tipo_de_decisao": "apoio à decisão com supervisão humana"
+  },
+  "governanca": {
+    "nivel_risco": "Alto",
+    "justificativa": "Decisão de crédito com impacto financeiro direto e uso de dados pessoais.",
+    "regulamentacao": [
+      "LGPD (Lei 13.709/2018), incluindo o art. 20",
+      "Res. CMN 4.966/2021 (risco de crédito)",
+      "Res. Bacen 4.658/2018 (segurança cibernética)",
+      "Normas antidiscriminação e Estatuto do Idoso"
+    ],
+    "supervisao_humana": true,
+    "aprovacoes": [
+      {
+        "papel": "MLOps/Plataforma",
+        "status": "aprovado",
+        "data": "2026-12-03T00:37:30.529345+00:00",
+        "observacao": "Quality gate técnico executado e artefato versionado."
+      },
+      {
+        "papel": "Comitê de Risco de Crédito",
+        "status": "aprovado_com_restricoes",
+        "data": "2026-12-03T00:37:30.529345+00:00",
+        "observacao": "SIMULAÇÃO ACADÊMICA. Uso restrito a priorização com revisão humana; sem negativa automática."
+      },
+      {
+        "papel": "DPO/Privacidade",
+        "status": "aprovado_com_condicoes",
+        "data": "2026-12-03T00:37:30.529345+00:00",
+        "observacao": "SIMULAÇÃO ACADÊMICA. Exige DPIA, base legal documentada e canal de contestação."
+      }
+    ]
+  },
+  "dados": {
+    "dataset_id": "uci-credit-default",
+    "versao": "1.0.0",
+    "fonte": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip",
+    "origem": "UCI Machine Learning Repository - Default of Credit Card Clients (ID 350)",
+    "hash_sha256": "6660668a3bef6693800e4aff2f644ceda679347f7b8330b53fc35384cb3f7ed2",
+    "linhas": 29965,
+    "taxa_inadimplencia": 0.221258,
+    "split": {
+      "treino": {
+        "arquivo": "bases/splits/treino.csv",
+        "linhas": 17979,
+        "taxa_inadimplencia": 0.221258,
+        "hash_sha256": "e018f10f80b5faace68fe89a038cbaa8ad9263f854d1fe521c6471977e9df177"
+      },
+      "validacao": {
+        "arquivo": "bases/splits/validacao.csv",
+        "linhas": 5993,
+        "taxa_inadimplencia": 0.221258,
+        "hash_sha256": "7bb5671efade1dda89e339c52ef417c8debfc49c6d8a4d9b237d2d6e319d5d33"
+      },
+      "teste": {
+        "arquivo": "bases/splits/teste.csv",
+        "linhas": 5993,
+        "taxa_inadimplencia": 0.221258,
+        "hash_sha256": "b085ecaff3ff3d7c92cacd42872b22888c534b77008cea4d1aac55486df0a716"
+      }
+    },
+    "limitacao": "Base histórica de 2005 (Taiwan), uso acadêmico; split aleatório por falta de data individual."
+  },
+  "features": {
+    "utilizadas": [
+      "limite_credito",
+      "atraso_0",
+      "atraso_2",
+      "atraso_3",
+      "atraso_4",
+      "atraso_5",
+      "atraso_6",
+      "fatura_1",
+      "fatura_2",
+      "fatura_3",
+      "fatura_4",
+      "fatura_5",
+      "fatura_6",
+      "pagamento_1",
+      "pagamento_2",
+      "pagamento_3",
+      "pagamento_4",
+      "pagamento_5",
+      "pagamento_6",
+      "utilizacao_limite",
+      "atraso_maximo",
+      "qtd_atrasos",
+      "pagamento_total",
+      "fatura_total",
+      "ratio_pagamento_fatura"
+    ],
+    "protegidas_excluidas": [
+      "sexo",
+      "escolaridade",
+      "estado_civil",
+      "idade"
+    ],
+    "justificativa_exclusao": "Reduzir discriminação direta; atributos seguem monitorados para fairness.",
+    "engenharia": [
+      "utilizacao_limite",
+      "atraso_maximo",
+      "qtd_atrasos",
+      "pagamento_total",
+      "fatura_total",
+      "ratio_pagamento_fatura"
+    ],
+    "target": "inadimplente"
+  },
+  "desempenho": {
+    "threshold_operacional": 0.275259136587237,
+    "capacidade_operacional": 0.25,
+    "metricas_validacao": {
+      "roc_auc": 0.7659157183665938,
+      "pr_auc": 0.542768204292109,
+      "ks": 0.4102816185398522,
+      "brier": 0.13765539298620663,
+      "log_loss": 0.44043096272641497,
+      "acuracia": 0.7802436175538128,
+      "precision": 0.5030020013342228,
+      "recall": 0.5686274509803921,
+      "f1": 0.5338053097345132,
+      "threshold": 0.275259136587237,
+      "tn": 3922,
+      "fp": 745,
+      "fn": 572,
+      "tp": 754,
+      "taxa_selecao": 0.250125146003671
+    },
+    "metricas_teste": {
+      "roc_auc": 0.7826696929534123,
+      "pr_auc": 0.5536307343837225,
+      "ks": 0.4321792140897499,
+      "brier": 0.13501739047156533,
+      "log_loss": 0.4298452526635296,
+      "acuracia": 0.7782412814950775,
+      "precision": 0.4990112063282795,
+      "recall": 0.5708898944193062,
+      "f1": 0.53253605346465,
+      "threshold": 0.275259136587237,
+      "tn": 3907,
+      "fp": 760,
+      "fn": 569,
+      "tp": 757,
+      "taxa_selecao": 0.2531286500917737
+    },
+    "metricas_baseline_teste": {
+      "roc_auc": 0.7571379840030819,
+      "pr_auc": 0.5242577649548809,
+      "ks": 0.4149787620212002,
+      "brier": 0.14041813118896038,
+      "log_loss": 0.4452308854774411,
+      "acuracia": 0.7757383614216586,
+      "precision": 0.49404761904761907,
+      "recall": 0.5633484162895928,
+      "f1": 0.5264270613107822,
+      "threshold": 0.275259136587237,
+      "tn": 3902,
+      "fp": 765,
+      "fn": 579,
+      "tp": 747,
+      "taxa_selecao": 0.25229434340063406
+    },
+    "validacao_cruzada": {
+      "roc_auc_media": 0.773827665471712,
+      "roc_auc_desvio": 0.008796072139582457,
+      "pr_auc_media": 0.5424238803002515,
+      "pr_auc_desvio": 0.014594829090056377,
+      "brier_media": 0.1371442143041363
+    },
+    "matriz_custo": {
+      "fn": 1000.0,
+      "fp": 150.0
+    },
+    "latencia": {
+      "p50_ms": 5.932302999951844,
+      "p95_ms": 6.279537300076754,
+      "p99_ms": 6.580083820008439,
+      "n_amostras": 200
+    }
+  },
+  "fairness": {
+    "sexo": {
+      "di": 0.8098906736412661,
+      "eo": 0.0016403286178678922,
+      "status": "OK",
+      "n_grupos_elegiveis": 2
+    },
+    "faixa_idade": {
+      "di": 0.7956484467485815,
+      "eo": 0.15455918703652838,
+      "status": "ATENCAO",
+      "n_grupos_elegiveis": 4
+    },
+    "escolaridade": {
+      "di": 0.7226973684210527,
+      "eo": 0.06028597785977863,
+      "status": "ATENCAO",
+      "n_grupos_elegiveis": 3
+    },
+    "estado_civil": {
+      "di": 0.9919480647931268,
+      "eo": 0.015189247672878547,
+      "status": "OK",
+      "n_grupos_elegiveis": 2
+    },
+    "geral": {
+      "min_di": 0.7226973684210527,
+      "max_eo": 0.15455918703652838,
+      "status": "ATENCAO"
+    }
+  },
+  "fairness_mitigacao": {
+    "tecnica": "reweighing (Kamiran & Calders) por escolaridade",
+    "avaliado_em": "validação (teste não usado para escolher mitigação)",
+    "antes": {
+      "roc_auc": 0.7659157183665938,
+      "escolaridade": {
+        "di": 0.6390632838271285,
+        "eo": 0.10337784760408486,
+        "status": "CRITICO",
+        "n_grupos_elegiveis": 3
+      },
+      "sexo": {
+        "di": 0.8627111128331632,
+        "eo": 0.016327625014993963,
+        "status": "OK",
+        "n_grupos_elegiveis": 2
+      },
+      "estado_civil": {
+        "di": 0.9097349951517325,
+        "eo": 0.039826718182882526,
+        "status": "OK",
+        "n_grupos_elegiveis": 2
+      }
+    },
+    "depois": {
+      "roc_auc": 0.7642546379201743,
+      "escolaridade": {
+        "di": 0.6497940868674853,
+        "eo": 0.11567164179104472,
+        "status": "CRITICO",
+        "n_grupos_elegiveis": 3
+      },
+      "sexo": {
+        "di": 0.8674504499368587,
+        "eo": 0.006971345512019944,
+        "status": "OK",
+        "n_grupos_elegiveis": 2
+      },
+      "estado_civil": {
+        "di": 0.9146988671429941,
+        "eo": 0.030645123521835904,
+        "status": "OK",
+        "n_grupos_elegiveis": 2
+      }
+    },
+    "ganho_di_escolaridade": 0.010730803040356784,
+    "perda_auc": 0.0016610804464194384,
+    "criterio_de_adocao": "DI escolaridade >= 0,80 e perda de AUC <= 0,005",
+    "adotada": false,
+    "di_escolaridade_holdout_ic95": [
+      0.6384783452942298,
+      0.8169294949707482
+    ],
+    "taxa_base_por_grupo_escolaridade": [
+      {
+        "grupo": "Ensino médio",
+        "n": 1014,
+        "taxa_base": 0.2673,
+        "taxa_selecao": 0.2998,
+        "razao_selecao_sobre_taxa_base": 1.1218
+      },
+      {
+        "grupo": "Outros",
+        "n": 97,
+        "taxa_base": 0.1031,
+        "taxa_selecao": 0.1546,
+        "razao_selecao_sobre_taxa_base": 1.5
+      },
+      {
+        "grupo": "Pós-graduação",
+        "n": 2160,
+        "taxa_base": 0.1852,
+        "taxa_selecao": 0.2167,
+        "razao_selecao_sobre_taxa_base": 1.17
+      },
+      {
+        "grupo": "Universidade",
+        "n": 2722,
+        "taxa_base": 0.237,
+        "taxa_selecao": 0.2682,
+        "razao_selecao_sobre_taxa_base": 1.1318
+      }
+    ],
+    "leitura": "A disparidade de seleção por escolaridade acompanha diferenças reais de taxa-base entre os grupos; o reweighing não a reduz de forma material. A mitigação NÃO foi adotada: o uso permanece restrito à priorização com revisão humana e o item segue no roadmap (reamostragem do alvo, features de renda, restrições de fairness no treino)."
+  },
+  "linhagem": {
+    "run_id": "run-20261202213722-6d73a4",
+    "hash_base": "6660668a3bef6693800e4aff2f644ceda679347f7b8330b53fc35384cb3f7ed2",
+    "hash_splits": {
+      "treino": "e018f10f80b5faace68fe89a038cbaa8ad9263f854d1fe521c6471977e9df177",
+      "validacao": "7bb5671efade1dda89e339c52ef417c8debfc49c6d8a4d9b237d2d6e319d5d33",
+      "teste": "b085ecaff3ff3d7c92cacd42872b22888c534b77008cea4d1aac55486df0a716"
+    },
+    "seed": 42,
+    "ambiente": "Python 3.13.18 | scikit-learn 1.7.2",
+    "transformacoes": [
+      "remoção de ID",
+      "deduplicação exata",
+      "padronização de categorias",
+      "split estratificado 60/20/20"
+    ]
+  },
+  "monitoramento": {
+    "metricas_operacionais": [
+      "latência p95",
+      "taxa de erro",
+      "volume de requisições"
+    ],
+    "metricas_de_modelo": [
+      "AUC mensal",
+      "PSI por feature",
+      "taxa de seleção",
+      "DI/EO"
+    ],
+    "limites": {
+      "psi_alerta": 0.1,
+      "psi_critico": 0.25,
+      "auc_alerta": 0.76,
+      "auc_minimo": 0.75,
+      "di_alerta": 0.8,
+      "di_minimo": 0.65,
+      "eo_alerta": 0.1,
+      "eo_maximo": 0.2
+    },
+    "gatilhos_retreino": [
+      "PSI > 0,25 em feature relevante por 2 ciclos",
+      "AUC < 0,75 em janela móvel de 30 dias",
+      "DI < 0,65 ou EO > 0,20",
+      "Mudança de política de crédito ou da matriz de custos",
+      "Frescor dos dados > 36 h sem solução (retreino só depois de DataOps normalizar a fonte)"
+    ],
+    "janela": "mensal, com alertas diários de operação"
+  },
+  "ciclo_de_vida": {
+    "revalidacao_obrigatoria": "a cada 12 meses, mesmo sem alerta",
+    "retreino": {
+      "gatilhos": [
+        "PSI > 0,25 em feature relevante por 2 ciclos",
+        "AUC < 0,75 em janela móvel de 30 dias (alerta em < 0,76)",
+        "DI < 0,65 ou EO > 0,20 (alerta em DI < 0,80 ou EO > 0,10)",
+        "Mudança de política de crédito ou da matriz de custos"
+      ],
+      "regras_do_gate_de_retreino": [
+        "AUC >= 0,75, PR AUC >= 0,50, Brier <= 0,18",
+        "Sem regressão material vs. produção: queda de AUC <= 0,005 e alta de Brier <= 0,002",
+        "Taxa de seleção em 25% +/- 2 p.p. (capacidade operacional)",
+        "Fairness: TODOS os atributos com DI >= 0,65 e EO <= 0,20"
+      ],
+      "promocao": "nunca automática; staging, smoke test e aprovação do Comitê de Risco + DPO"
+    },
+    "descontinuacao": [
+      "AUC < 0,75 confirmada em duas janelas mensais consecutivas, sem recuperação após retreino",
+      "DI < 0,65 ou EO > 0,20 persistente após mitigação",
+      "Mudança regulatória ou de produto que invalide o escopo validado",
+      "Substituição por versão MAJOR aprovada (a anterior vai para 'archived' e é mantida 90 dias para rollback)",
+      "Incidente SEV-1 de decisão em massa errada sem causa-raiz comprovada",
+      "Ausência de revalidação por mais de 12 meses"
+    ]
+  },
+  "artefato": {
+    "caminho": "artefatos/modelo_pd.joblib",
+    "sha256": "18591b4cf4088c7a759484d66187a9e77f792780bced9cecc2e95ce732decaf5",
+    "tamanho_bytes": 1307282,
+    "formato": "joblib",
+    "baseline": {
+      "caminho": "artefatos/modelo_baseline.joblib",
+      "sha256": "4b8ab69cf955c79c74d25bb64eb8ec75ed76e796a60209b758d3a6bb93c346da"
+    }
+  },
+  "promocao": {
+    "data_utc": "2026-12-03T00:37:30.529345+00:00",
+    "resultado_tecnico": "APROVADO",
+    "stage_final": "producao_restrita",
+    "gates": [
+      {
+        "gate": "ROC AUC (teste)",
+        "valor": 0.7826696929534123,
+        "limite": 0.75,
+        "operador": ">=",
+        "status": "PASS"
+      },
+      {
+        "gate": "PR AUC (teste)",
+        "valor": 0.5536307343837225,
+        "limite": 0.5,
+        "operador": ">=",
+        "status": "PASS"
+      },
+      {
+        "gate": "Recall (teste)",
+        "valor": 0.5708898944193062,
+        "limite": 0.5,
+        "operador": ">=",
+        "status": "PASS"
+      },
+      {
+        "gate": "Brier (teste)",
+        "valor": 0.13501739047156533,
+        "limite": 0.18,
+        "operador": "<=",
+        "status": "PASS"
+      },
+      {
+        "gate": "DI mínimo (fairness)",
+        "valor": 0.7226973684210527,
+        "limite": 0.65,
+        "operador": ">=",
+        "status": "PASS"
+      },
+      {
+        "gate": "EO máximo (fairness)",
+        "valor": 0.15455918703652838,
+        "limite": 0.2,
+        "operador": "<=",
+        "status": "PASS"
+      },
+      {
+        "gate": "PSI máximo (estável)",
+        "valor": 0.003859092887072023,
+        "limite": 0.1,
+        "operador": "<=",
+        "status": "PASS"
+      },
+      {
+        "gate": "Latência p95 (ms)",
+        "valor": 6.279537300076754,
+        "limite": 200.0,
+        "operador": "<=",
+        "status": "PASS"
+      },
+      {
+        "gate": "Artefato com hash",
+        "valor": 1.0,
+        "limite": 1.0,
+        "operador": ">=",
+        "status": "PASS"
+      },
+      {
+        "gate": "Documentação presente",
+        "valor": 1.0,
+        "limite": 1.0,
+        "operador": ">=",
+        "status": "PASS"
+      }
+    ],
+    "observacao": "Aprovação humana simulada para o trabalho; em produção exige comitê real."
+  }
+}

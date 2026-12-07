@@ -1,0 +1,85 @@
+{
+  "tecnica": "reweighing (Kamiran & Calders) por escolaridade",
+  "avaliado_em": "validação (teste não usado para escolher mitigação)",
+  "antes": {
+    "roc_auc": 0.7659157183665938,
+    "escolaridade": {
+      "di": 0.6390632838271285,
+      "eo": 0.10337784760408486,
+      "status": "CRITICO",
+      "n_grupos_elegiveis": 3
+    },
+    "sexo": {
+      "di": 0.8627111128331632,
+      "eo": 0.016327625014993963,
+      "status": "OK",
+      "n_grupos_elegiveis": 2
+    },
+    "estado_civil": {
+      "di": 0.9097349951517325,
+      "eo": 0.039826718182882526,
+      "status": "OK",
+      "n_grupos_elegiveis": 2
+    }
+  },
+  "depois": {
+    "roc_auc": 0.7642546379201743,
+    "escolaridade": {
+      "di": 0.6497940868674853,
+      "eo": 0.11567164179104472,
+      "status": "CRITICO",
+      "n_grupos_elegiveis": 3
+    },
+    "sexo": {
+      "di": 0.8674504499368587,
+      "eo": 0.006971345512019944,
+      "status": "OK",
+      "n_grupos_elegiveis": 2
+    },
+    "estado_civil": {
+      "di": 0.9146988671429941,
+      "eo": 0.030645123521835904,
+      "status": "OK",
+      "n_grupos_elegiveis": 2
+    }
+  },
+  "ganho_di_escolaridade": 0.010730803040356784,
+  "perda_auc": 0.0016610804464194384,
+  "criterio_de_adocao": "DI escolaridade >= 0,80 e perda de AUC <= 0,005",
+  "adotada": false,
+  "di_escolaridade_holdout_ic95": [
+    0.6384783452942298,
+    0.8169294949707482
+  ],
+  "taxa_base_por_grupo_escolaridade": [
+    {
+      "grupo": "Ensino médio",
+      "n": 1014,
+      "taxa_base": 0.2673,
+      "taxa_selecao": 0.2998,
+      "razao_selecao_sobre_taxa_base": 1.1218
+    },
+    {
+      "grupo": "Outros",
+      "n": 97,
+      "taxa_base": 0.1031,
+      "taxa_selecao": 0.1546,
+      "razao_selecao_sobre_taxa_base": 1.5
+    },
+    {
+      "grupo": "Pós-graduação",
+      "n": 2160,
+      "taxa_base": 0.1852,
+      "taxa_selecao": 0.2167,
+      "razao_selecao_sobre_taxa_base": 1.17
+    },
+    {
+      "grupo": "Universidade",
+      "n": 2722,
+      "taxa_base": 0.237,
+      "taxa_selecao": 0.2682,
+      "razao_selecao_sobre_taxa_base": 1.1318
+    }
+  ],
+  "leitura": "A disparidade de seleção por escolaridade acompanha diferenças reais de taxa-base entre os grupos; o reweighing não a reduz de forma material. A mitigação NÃO foi adotada: o uso permanece restrito à priorização com revisão humana e o item segue no roadmap (reamostragem do alvo, features de renda, restrições de fairness no treino)."
+}

@@ -1,0 +1,114 @@
+# =============================================================================
+# Regras de alerta: operação (DevOps), modelo (MLOps) e dados (DataOps)
+# =============================================================================
+groups:
+  - name: devops-api
+    rules:
+      - alert: ApiLatenciaAlta
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 0.2
+        for: 10m
+        labels:
+          severidade: warning
+          dominio: devops
+        annotations:
+          summary: "Latência p95 da API acima de 200 ms"
+          runbook: "docs/runbook.md#latencia"
+
+      - alert: ApiTaxaErroAlta
+        expr: rate(model_errors_total[5m]) / clamp_min(rate(model_requests_total[5m]), 0.001) > 0.02
+        for: 5m
+        labels:
+          severidade: critical
+          dominio: devops
+        annotations:
+          summary: "Taxa de erro 5xx acima de 2%"
+
+      - alert: ApiIndisponivel
+        expr: up{job="creditflow-pd-api"} == 0
+        for: 2m
+        labels:
+          severidade: critical
+          dominio: devops
+        annotations:
+          summary: "API de scoring indisponível"
+
+  - name: mlops-modelo
+    rules:
+      - alert: DriftSignificativo
+        expr: model_drift_psi > 0.25
+        for: 30m
+        labels:
+          severidade: warning
+          dominio: mlops
+        annotations:
+          summary: "PSI acima de 0,25 em pelo menos uma feature"
+          acao: "Abrir investigação de drift e avaliar retreinamento"
+
+      # Fonte das métricas de modelo/dados: scripts/exportar_metricas_modelo.py (Pushgateway).
+      - alert: AUCEmAlerta
+        expr: model_roc_auc < 0.76 and model_roc_auc >= 0.75
+        for: 1h
+        labels:
+          severidade: warning
+          dominio: mlops
+        annotations:
+          summary: "AUC entre 0,75 e 0,76: margem curta sobre o limite contratual"
+          acao: "Antecipar análise de retreino (scripts/retreinar_modelo.py)"
+
+      - alert: QuedaAUC
+        expr: model_roc_auc < 0.75
+        for: 1h
+        labels:
+          severidade: critical
+          dominio: mlops
+        annotations:
+          summary: "AUC do modelo abaixo do limite contratual (0,75)"
+          acao: "Acionar rollback para versão anterior e abrir incidente"
+
+      - alert: FairnessDegradada
+        expr: model_fairness_disparate_impact < 0.65
+        for: 1h
+        labels:
+          severidade: critical
+          dominio: mlops
+        annotations:
+          summary: "Razão de impacto desproporcional abaixo do piso (0,65)"
+
+      - alert: FairnessAbaixoRegra45
+        expr: model_fairness_disparate_impact < 0.80 and model_fairness_disparate_impact >= 0.65
+        for: 1h
+        labels:
+          severidade: info
+          dominio: mlops
+        annotations:
+          summary: "DI abaixo de 0,80 (regra dos 4/5) mas acima do piso 0,65 — estado conhecido (ATENÇÃO)"
+          acao: "Manter uso restrito à revisão humana; acompanhar plano de mitigação"
+
+  - name: dataops-dados
+    rules:
+      - alert: DadosDesatualizados
+        expr: data_freshness_hours > 36
+        for: 15m
+        labels:
+          severidade: critical
+          dominio: dataops
+        annotations:
+          summary: "Base de features sem atualização há mais de 36 h"
+
+      - alert: VolumeAnomalo
+        expr: abs(data_row_count - data_row_count offset 1d) / clamp_min(data_row_count offset 1d, 1) > 0.2
+        for: 15m
+        labels:
+          severidade: warning
+          dominio: dataops
+        annotations:
+          summary: "Variação de volume superior a 20% vs. dia anterior"
+
+      - alert: NulosAcimaDoLimite
+        expr: data_null_ratio > 0.02
+        for: 15m
+        labels:
+          severidade: warning
+          dominio: dataops
+        annotations:
+          summary: "Proporção de nulos acima de 2% na base de scoring"

@@ -1,0 +1,31 @@
+{
+  "sexo": {
+    "di": 0.8098906736412661,
+    "eo": 0.0016403286178678922,
+    "status": "OK",
+    "n_grupos_elegiveis": 2
+  },
+  "faixa_idade": {
+    "di": 0.7956484467485815,
+    "eo": 0.15455918703652838,
+    "status": "ATENCAO",
+    "n_grupos_elegiveis": 4
+  },
+  "escolaridade": {
+    "di": 0.7226973684210527,
+    "eo": 0.06028597785977863,
+    "status": "ATENCAO",
+    "n_grupos_elegiveis": 3
+  },
+  "estado_civil": {
+    "di": 0.9919480647931268,
+    "eo": 0.015189247672878547,
+    "status": "OK",
+    "n_grupos_elegiveis": 2
+  },
+  "geral": {
+    "min_di": 0.7226973684210527,
+    "max_eo": 0.15455918703652838,
+    "status": "ATENCAO"
+  }
+}

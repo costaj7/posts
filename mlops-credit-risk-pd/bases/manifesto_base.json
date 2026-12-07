@@ -1,0 +1,20 @@
+{
+  "dataset_id": "uci-credit-default",
+  "versao": "1.0.0",
+  "fonte": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip",
+  "origem": "UCI Machine Learning Repository - Default of Credit Card Clients (ID 350)",
+  "licenca": "Uso acadêmico; consulte os termos da UCI",
+  "data_processamento_utc": "2026-12-03T00:30:53.465111+00:00",
+  "linhas": 29965,
+  "colunas": 24,
+  "taxa_inadimplencia": 0.221258,
+  "hash_sha256_csv": "6660668a3bef6693800e4aff2f644ceda679347f7b8330b53fc35384cb3f7ed2",
+  "hash_sha256_zip": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+  "seed": 42,
+  "observacoes": [
+    "ID removido por minimização de dados.",
+    "35 duplicatas exatas removidas para evitar vazamento treino/teste.",
+    "Categorias 0/5/6 de escolaridade e 0 de estado civil agrupadas em 'Outros'.",
+    "Base histórica de 2005; uso acadêmico, não produção real."
+  ]
+}

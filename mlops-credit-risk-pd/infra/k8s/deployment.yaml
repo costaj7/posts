@@ -1,0 +1,96 @@
+# =============================================================================
+# Deployment da API de scoring (Kubernetes)
+# A imagem é imutável e promovida pelo pipeline; o rollout usa maxUnavailable=0.
+# A anotação mlops/artifact-sha256 DEVE igualar artefatos/model_identity.json
+# (verificado por tests/test_consistencia.py e pelo CI).
+# =============================================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: creditflow-pd-api
+  namespace: creditflow
+  labels:
+    app.kubernetes.io/name: creditflow-pd-api
+    app.kubernetes.io/component: serving
+    app.kubernetes.io/part-of: creditflow-pd
+  annotations:
+    mlops/model-id: creditflow-pd
+    mlops/model-version: "1.0.0"
+    mlops/artifact-sha256: "18591b4cf4088c7a759484d66187a9e77f792780bced9cecc2e95ce732decaf5"
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: creditflow-pd-api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: creditflow-pd-api
+        app.kubernetes.io/version: "1.0.0"
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: creditflow-pd-api
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        fsGroup: 999
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: creditflow-pd-api
+      containers:
+        - name: api
+          image: creditflow-pd   # nome lógico; o kustomize (images:) fixa registry e tag imutável no deploy
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: creditflow-pd-config
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 20
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}

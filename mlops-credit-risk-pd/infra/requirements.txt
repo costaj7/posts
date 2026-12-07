@@ -1,0 +1,8 @@
+# Dependências de runtime da API (imagem Docker enxuta, sem Jupyter)
+numpy==2.4.6
+pandas==2.3.3
+scikit-learn==1.7.2
+joblib==1.5.2
+fastapi==0.162.5
+uvicorn[standard]==0.54.0
+pydantic==2.13.5

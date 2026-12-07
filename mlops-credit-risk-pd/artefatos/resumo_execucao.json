@@ -1,0 +1,19 @@
+{
+  "modelo": "creditflow-pd v1.0.0",
+  "stage": "producao_restrita",
+  "gate": "APROVADO",
+  "auc_teste": 0.7826696929534123,
+  "pr_auc_teste": 0.5536307343837225,
+  "recall_teste": 0.5708898944193062,
+  "brier_teste": 0.13501739047156533,
+  "threshold": 0.275259136587237,
+  "fairness_status": "ATENCAO",
+  "di_minimo": 0.7226973684210527,
+  "psi_max_estavel": 0.003859092887072023,
+  "psi_max_drift": 2.58853103085447,
+  "latencia_p95_ms": 6.279537300076754,
+  "economia_por_cliente": 107.29184048056065,
+  "eventos_de_auditoria": 39,
+  "execucao_id": "exec-20261203T003716Z-0cb513",
+  "gerado_em_utc": "2026-12-03T00:37:32.091284+00:00"
+}

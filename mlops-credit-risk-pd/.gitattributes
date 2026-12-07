@@ -1,0 +1,13 @@
+# Garante hashes SHA-256 idênticos em Windows, Linux e macOS
+*.csv text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.tf text eol=lf
+*.joblib binary
+*.png binary
+*.pdf binary
+*.zip binary

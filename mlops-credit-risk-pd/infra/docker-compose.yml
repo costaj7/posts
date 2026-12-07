@@ -1,0 +1,54 @@
+# =============================================================================
+# Stack local de serving + observabilidade
+# Pré-requisito: cp .env.example .env  (defina GRAFANA_ADMIN_PASSWORD)
+# Uso: docker compose --env-file .env -f infra/docker-compose.yml up --build
+# =============================================================================
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    image: creditflow-pd:1.0.0
+    container_name: creditflow-pd-api
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_PATH: /app/artefatos/modelo_pd.joblib
+      IDENTITY_PATH: /app/artefatos/model_identity.json
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  # Recebe as métricas de MODELO e de DADOS (AUC, PSI, fairness, frescor) emitidas
+  # em lote por scripts/exportar_metricas_modelo.py. A API só expõe métricas de serviço.
+  pushgateway:
+    image: prom/pushgateway:v1.9.0
+    container_name: creditflow-pushgateway
+    ports:
+      - "9091:9091"
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: creditflow-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus-rules.yml:/etc/prometheus/prometheus-rules.yml:ro
+    depends_on:
+      - api
+      - pushgateway
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: creditflow-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      # Sem senha padrão: o compose falha se a variável não for definida.
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?defina GRAFANA_ADMIN_PASSWORD no .env}
+    depends_on:
+      - prometheus

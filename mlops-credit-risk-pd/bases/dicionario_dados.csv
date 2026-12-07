@@ -1,0 +1,25 @@
+coluna,tipo,descricao,dominio,papel
+limite_credito,numérica,Limite total de crédito concedido (NT$),>= 0,feature
+sexo,categórica,Sexo declarado do cliente (uso apenas em auditoria de fairness),Masculino/Feminino,sensivel_monitoramento
+escolaridade,categórica,Escolaridade declarada (uso apenas em auditoria de fairness),Pós-graduação/Universidade/Ensino médio/Outros,sensivel_monitoramento
+estado_civil,categórica,Estado civil declarado (uso apenas em auditoria de fairness),Casado/Solteiro/Outros,sensivel_monitoramento
+idade,numérica,Idade em anos (uso apenas em auditoria de fairness),21 a 79,sensivel_monitoramento
+atraso_0,numérica,"Situação do pagamento em set/2005 (-2=sem consumo, -1=pago, 0=rotativo, 1-9=meses de atraso)",-2 a 9,feature
+atraso_2,numérica,Situação do pagamento em ago/2005,-2 a 9,feature
+atraso_3,numérica,Situação do pagamento em jul/2005,-2 a 9,feature
+atraso_4,numérica,Situação do pagamento em jun/2005,-2 a 9,feature
+atraso_5,numérica,Situação do pagamento em mai/2005,-2 a 9,feature
+atraso_6,numérica,Situação do pagamento em abr/2005,-2 a 9,feature
+fatura_1,numérica,Valor da fatura em set/2005 (NT$),livre,feature
+fatura_2,numérica,Valor da fatura em ago/2005 (NT$),livre,feature
+fatura_3,numérica,Valor da fatura em jul/2005 (NT$),livre,feature
+fatura_4,numérica,Valor da fatura em jun/2005 (NT$),livre,feature
+fatura_5,numérica,Valor da fatura em mai/2005 (NT$),livre,feature
+fatura_6,numérica,Valor da fatura em abr/2005 (NT$),livre,feature
+pagamento_1,numérica,Valor pago em set/2005 (NT$),>= 0,feature
+pagamento_2,numérica,Valor pago em ago/2005 (NT$),>= 0,feature
+pagamento_3,numérica,Valor pago em jul/2005 (NT$),>= 0,feature
+pagamento_4,numérica,Valor pago em jun/2005 (NT$),>= 0,feature
+pagamento_5,numérica,Valor pago em mai/2005 (NT$),>= 0,feature
+pagamento_6,numérica,Valor pago em abr/2005 (NT$),>= 0,feature
+inadimplente,numérica,Alvo: 1 = inadimplente no mês seguinte; 0 = adimplente,0/1,target

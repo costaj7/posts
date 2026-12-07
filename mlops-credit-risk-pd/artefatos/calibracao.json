@@ -1,0 +1,11 @@
+{
+  "metodo": "ECE em 10 decis de score (holdout); sem calibrador explícito no pipeline",
+  "ece": 0.01195030380517935,
+  "ece_maximo_por_decil": 0.023408616232251107,
+  "ece_baseline": 0.011152503828962948,
+  "inclinacao_calibracao": 0.9161293768223759,
+  "intercepto_calibracao": -0.0608892945347012,
+  "brier": 0.13501739047156533,
+  "limite_ece": 0.02,
+  "status": "BEM_CALIBRADO"
+}

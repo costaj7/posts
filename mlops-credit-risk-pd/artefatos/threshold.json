@@ -1,0 +1,13 @@
+{
+  "threshold_operacional": 0.275259136587237,
+  "capacidade_operacional": 0.25,
+  "taxa_selecao_validacao": 0.250125146003671,
+  "threshold_custo_minimo": 0.12000000000000001,
+  "custo_minimo_por_cliente": 96.92140830969464,
+  "custo_no_threshold_operacional": 114.0914400133489,
+  "matriz_custo": {
+    "fn": 1000.0,
+    "fp": 150.0
+  },
+  "justificativa": "Capacidade de revisão humana de 25% da carteira por ciclo."
+}

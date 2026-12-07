@@ -1,0 +1,24 @@
+{
+  "n_teste": 5993,
+  "inadimplentes_reais": 1326,
+  "clientes_sinalizados": 1517,
+  "inadimplentes_capturados": 757,
+  "taxa_captura": 0.5708898944193062,
+  "precisao_da_fila": 0.4990112063282795,
+  "custo_medio_modelo": 113.96629400967795,
+  "custo_medio_aprovar_todos": 221.2581344902386,
+  "custo_medio_negar_todos": 116.81127982646422,
+  "economia_por_cliente_vs_aprovar_todos": 107.29184048056065,
+  "economia_extrapolada_100k": 10729184.048056066,
+  "custo_medio_baseline_logistico": 115.76005339562823,
+  "economia_por_cliente_vs_baseline": 1.7937593859502812,
+  "economia_extrapolada_100k_vs_baseline": 179375.93859502813,
+  "economia_por_cliente_vs_negar_todos": 2.844985816786263,
+  "nota_moeda": "Valores em R$ como premissa da CrediFlow Pay (fintech fictícia). A base UCI original está em NT$ (Taiwan) e não foi convertida: só as contagens de erro da base são usadas; os custos unitários vêm da matriz FN/FP.",
+  "premissas": {
+    "custo_fn": 1000.0,
+    "custo_fp": 150.0,
+    "threshold": 0.275259136587237,
+    "capacidade": 0.25
+  }
+}

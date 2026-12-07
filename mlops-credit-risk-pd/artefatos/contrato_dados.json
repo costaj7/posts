@@ -1,0 +1,71 @@
+{
+  "dataset": "uci-credit-default",
+  "versao": "1.0.0",
+  "data_validacao_utc": "2026-12-03T00:37:35.156029+00:00",
+  "hash_sha256": "6660668a3bef6693800e4aff2f644ceda679347f7b8330b53fc35384cb3f7ed2",
+  "linhas": 29965,
+  "taxa_inadimplencia": 0.221258,
+  "verificacoes": [
+    {
+      "regra": "integridade_hash",
+      "status": "PASS",
+      "detalhe": "atual=6660668a3bef6693... esperado=6660668a3bef6693...",
+      "critico": true
+    },
+    {
+      "regra": "volume",
+      "status": "PASS",
+      "detalhe": "29,965 linhas",
+      "critico": true
+    },
+    {
+      "regra": "unicidade",
+      "status": "PASS",
+      "detalhe": "0 duplicatas",
+      "critico": true
+    },
+    {
+      "regra": "sem_nulos",
+      "status": "PASS",
+      "detalhe": "0 nulos",
+      "critico": true
+    },
+    {
+      "regra": "alvo_binario",
+      "status": "PASS",
+      "detalhe": "domínio {0,1}",
+      "critico": true
+    },
+    {
+      "regra": "taxa_alvo",
+      "status": "PASS",
+      "detalhe": "22.13%",
+      "critico": true
+    },
+    {
+      "regra": "idade",
+      "status": "PASS",
+      "detalhe": "[21, 79]",
+      "critico": true
+    },
+    {
+      "regra": "limite",
+      "status": "PASS",
+      "detalhe": ">= 0",
+      "critico": true
+    },
+    {
+      "regra": "categorias",
+      "status": "PASS",
+      "detalhe": "domínios categóricos válidos",
+      "critico": true
+    },
+    {
+      "regra": "atrasos",
+      "status": "PASS",
+      "detalhe": "[-2, 9]",
+      "critico": true
+    }
+  ],
+  "resultado": "APROVADO"
+}

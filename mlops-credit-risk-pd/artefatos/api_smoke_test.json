@@ -1,0 +1,83 @@
+{
+  "health": {
+    "status": "ok",
+    "modelo_carregado": true,
+    "versao": "1.0.0"
+  },
+  "model_info": {
+    "model_id": "creditflow-pd",
+    "versao": "1.0.0",
+    "nome": "CrediFlow PD 30 dias",
+    "risco": "Alto",
+    "threshold": 0.275259136587237,
+    "metricas_teste": {
+      "roc_auc": 0.7826696929534123,
+      "pr_auc": 0.5536307343837225,
+      "ks": 0.4321792140897499,
+      "brier": 0.13501739047156533,
+      "log_loss": 0.4298452526635296,
+      "acuracia": 0.7782412814950775,
+      "precision": 0.4990112063282795,
+      "recall": 0.5708898944193062,
+      "f1": 0.53253605346465,
+      "threshold": 0.275259136587237,
+      "tn": 3907,
+      "fp": 760,
+      "fn": 569,
+      "tp": 757,
+      "taxa_selecao": 0.2531286500917737
+    },
+    "uso_previsto": [
+      "Priorizar clientes para revisão humana de limite.",
+      "Apoiar a decisão de crédito com probabilidade de inadimplência (calibração verificada por ECE no holdout).",
+      "Monitorar risco de carteira em ciclos mensais."
+    ],
+    "uso_proibido": [
+      "Negativa automática de crédito sem revisão humana.",
+      "Definição de preço, taxa ou limite final sem validação do comitê.",
+      "Uso fora do público e do produto para os quais foi validado.",
+      "Decisões sobre pessoas sem direito a contestação e explicação."
+    ],
+    "aprovacoes": [
+      {
+        "papel": "MLOps/Plataforma",
+        "status": "aprovado",
+        "data": "2026-12-03T00:37:30.529345+00:00",
+        "observacao": "Quality gate técnico executado e artefato versionado."
+      },
+      {
+        "papel": "Comitê de Risco de Crédito",
+        "status": "aprovado_com_restricoes",
+        "data": "2026-12-03T00:37:30.529345+00:00",
+        "observacao": "SIMULAÇÃO ACADÊMICA. Uso restrito a priorização com revisão humana; sem negativa automática."
+      },
+      {
+        "papel": "DPO/Privacidade",
+        "status": "aprovado_com_condicoes",
+        "data": "2026-12-03T00:37:30.529345+00:00",
+        "observacao": "SIMULAÇÃO ACADÊMICA. Exige DPIA, base legal documentada e canal de contestação."
+      }
+    ]
+  },
+  "predicao": {
+    "probabilidade_inadimplencia": 0.149176,
+    "decisao": "fluxo_normal",
+    "threshold_operacional": 0.275259136587237,
+    "versao_modelo": "1.0.0",
+    "model_id": "creditflow-pd",
+    "aviso": "Saída de apoio à decisão. Não substitui análise humana e não deve ser usada para negativa automática de crédito."
+  },
+  "probabilidade_pipeline_direto": 0.14917645013733175,
+  "payload_invalido_status": 422,
+  "latencia_api_p95_ms": 24.096876450022364,
+  "metricas_prometheus": [
+    "# HELP model_requests_total Total de requisições HTTP.",
+    "# TYPE model_requests_total counter",
+    "model_requests_total 5",
+    "# HELP model_errors_total Total de erros HTTP.",
+    "# TYPE model_errors_total counter",
+    "model_errors_total 0",
+    "# HELP model_request_duration_ms_avg Latência média em ms.",
+    "# TYPE model_request_duration_ms_avg gauge"
+  ]
+}
